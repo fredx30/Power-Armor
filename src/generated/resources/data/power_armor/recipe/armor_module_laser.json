@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "power_armor:armor_module_blank",
+    "I": "#c:ingots/iron",
+    "P": "#c:plates/iron",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "  R",
+    "PB ",
+    "IP "
+  ],
+  "result": {
+    "id": "power_armor:armor_module_laser"
+  }
+}

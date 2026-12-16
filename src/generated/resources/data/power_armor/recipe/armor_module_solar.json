@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "power_armor:armor_module_blank",
+    "G": "#c:glass_blocks/colorless",
+    "L": "#c:gems/lapis",
+    "P": "#c:plates/copper"
+  },
+  "pattern": [
+    "GGG",
+    "LBL",
+    "PPP"
+  ],
+  "result": {
+    "id": "power_armor:armor_module_solar"
+  }
+}

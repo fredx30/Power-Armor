@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:plates/copper",
+    "M": "power_armor:armor_module_blank",
+    "S": "minecraft:sugar"
+  },
+  "pattern": [
+    " C ",
+    "SMS",
+    " C "
+  ],
+  "result": {
+    "id": "power_armor:armor_module_speed"
+  }
+}

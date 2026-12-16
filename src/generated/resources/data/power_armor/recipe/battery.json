@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "#c:ingots/iron",
+    "R": "#c:dusts/redstone",
+    "W": "#c:wires/copper"
+  },
+  "pattern": [
+    " W ",
+    "IRI",
+    "IRI"
+  ],
+  "result": {
+    "id": "power_armor:battery"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "power_armor:armor_module_blank",
+    "I": "#c:plates/iron",
+    "P": "power_armor:armor_plating"
+  },
+  "pattern": [
+    "IPI",
+    "PBP",
+    "IPI"
+  ],
+  "result": {
+    "id": "power_armor:armor_module_plating"
+  }
+}

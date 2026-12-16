@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "power_armor:battery",
+    "F": "power_armor:machine_frame",
+    "P": "#c:plates/iron"
+  },
+  "pattern": [
+    "PPP",
+    " B ",
+    " F "
+  ],
+  "result": {
+    "id": "power_armor:armor_modification_table"
+  }
+}

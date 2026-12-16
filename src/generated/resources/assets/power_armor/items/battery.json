@@ -1,0 +1,55 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "power_armor:item/battery_0"
+        },
+        "threshold": 0.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "power_armor:item/battery_1"
+        },
+        "threshold": 1.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "power_armor:item/battery_2"
+        },
+        "threshold": 2.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "power_armor:item/battery_3"
+        },
+        "threshold": 3.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "power_armor:item/battery_4"
+        },
+        "threshold": 4.0
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "power_armor:item/battery_5"
+        },
+        "threshold": 5.0
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "power_armor:item/battery_0"
+    },
+    "property": "power_armor:energy",
+    "stages": 6
+  }
+}

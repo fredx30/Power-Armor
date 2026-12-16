@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "power_armor:battery",
+    "M": "power_armor:armor_module_blank",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    " B ",
+    "RMR",
+    " B "
+  ],
+  "result": {
+    "id": "power_armor:armor_module_energy"
+  }
+}

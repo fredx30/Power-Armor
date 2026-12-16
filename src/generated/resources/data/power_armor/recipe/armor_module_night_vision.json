@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "#c:dusts/glowstone",
+    "G": "#c:glass_blocks/colorless",
+    "M": "power_armor:armor_module_blank"
+  },
+  "pattern": [
+    " D ",
+    "GMG",
+    " D "
+  ],
+  "result": {
+    "id": "power_armor:armor_module_night_vision"
+  }
+}

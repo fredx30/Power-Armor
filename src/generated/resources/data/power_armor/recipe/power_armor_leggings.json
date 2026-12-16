@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "power_armor:battery",
+    "P": "power_armor:armor_plating"
+  },
+  "pattern": [
+    "PBP",
+    "P P",
+    "P P"
+  ],
+  "result": {
+    "id": "power_armor:power_armor_leggings"
+  }
+}

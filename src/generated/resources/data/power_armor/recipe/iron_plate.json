@@ -1,0 +1,11 @@
+{
+  "type": "power_armor:compressing",
+  "duration": 200,
+  "ingredient": {
+    "count": 1,
+    "ingredient": "#c:ingots/iron"
+  },
+  "result": {
+    "id": "power_armor:iron_plate"
+  }
+}

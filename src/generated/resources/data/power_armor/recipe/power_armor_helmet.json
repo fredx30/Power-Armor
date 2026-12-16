@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "power_armor:battery",
+    "G": "#c:glass_blocks/colorless",
+    "P": "power_armor:armor_plating"
+  },
+  "pattern": [
+    "PBP",
+    "PGP",
+    " P "
+  ],
+  "result": {
+    "id": "power_armor:power_armor_helmet"
+  }
+}

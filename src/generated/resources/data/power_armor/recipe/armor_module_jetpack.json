@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "power_armor:armor_module_blank",
+    "P": "#c:plates/iron",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "P P",
+    "PBP",
+    "R R"
+  ],
+  "result": {
+    "id": "power_armor:armor_module_jetpack"
+  }
+}

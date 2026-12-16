@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "B": "power_armor:battery",
+    "M": "power_armor:machine_frame",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "P",
+    "M",
+    "B"
+  ],
+  "result": {
+    "id": "power_armor:compressor"
+  }
+}
