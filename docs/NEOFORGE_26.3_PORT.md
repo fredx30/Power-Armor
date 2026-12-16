@@ -47,15 +47,28 @@ may surface once these are fixed.
 
 Estimate: half a day to compile, then in-game testing.
 
-## Phases
+## Status (2026-12-16)
 
-1. [ ] Fix the 7 runtime errors, then the 13 datagen errors; `./gradlew build`.
-2. [ ] Run `runData` and compare against the committed `src/generated/resources`.
-3. [ ] Fix issue #4 (table inventory not saved on chunk unload).
-4. [ ] In game in Copperline: client and dedicated server start; table, compressor and every
-       module work; armor charges from Energized Power, Powah and RFTools Power (FE).
-5. [ ] Into Copperline: `build-mrpack.ps1` only downloads from Modrinth, so it needs a way to add
-       this jar and PDL 1.1.18 (shared with Item Alchemy's step 5). Pin this submodule.
+The trial compile section above is the starting point. Since then:
+
+- [x] All 20 errors fixed. 26.3 moved recipe and loot generation to
+      `GatherDataRegistryEntriesEvent`, so `PARecipeProvider` and the loot provider register there.
+- [x] `runData` works. **Correction:** upstream never committed the generated data (only four
+      cache files are tracked), so `runData` is required. Its output is committed here in its own
+      commit; drop that commit if upstream does not want it.
+- [x] Issue #4 fixed: the Armor Modification Table now saves its item and marks itself changed.
+      Checked on a dev server: an item set in the table survives a restart.
+- [x] A dedicated dev server starts with this mod and our Porting Dead Libs build, with no errors.
+- [ ] In game with a client, in Copperline: screens, keys, rendering, every module, compressor,
+      charging from Energized Power, Powah and RFTools Power.
+- [ ] Into Copperline: `build-mrpack.ps1` only downloads from Modrinth, so it needs a way to add
+      this jar and the local Porting Dead Libs jar. Pin the submodules.
+
+Behavior changes to know about:
+
+- Laser Attack now defaults to the left mouse button. Upstream registered it as a keyboard key with
+  a mouse button number, which did not bind to the mouse.
+- The config type `COMMON` no longer exists; the config is now `LOCAL` (`power_armor-local.toml`).
 
 ## Building
 
@@ -64,5 +77,12 @@ Gradle 9.4 fails on JDK 27. Use JDK 25:
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\Microsoft\jdk-25.0.5.21-hotspot'
 Set-Location C:\Users\Fredrik\PycharmProjects\copperline\mods-src\power-armor
-.\gradlew.bat compileJava
+.\gradlew.bat build -I ..\..\tools\local-pdl.init.gradle
+```
+
+The init script (in the Copperline repo) swaps JitPack's Porting Dead Libs for our 26.3 build.
+Publish that first, from `mods-src/porting-dead-libs`:
+
+```powershell
+.\gradlew.bat publishToMavenLocal -Pmod_version=1.1.18-26.3-local
 ```
