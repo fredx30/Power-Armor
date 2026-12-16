@@ -21,7 +21,10 @@ public class ArmorModulesItemHandlerWrapper implements ResourceHandler<ItemResou
     private ItemStack itemStack;
     private final ArrayList<StackJournal> snapshotJournals;
 
-    public ArmorModulesItemHandlerWrapper(ItemStack itemStack) {
+    private final Runnable onChanged;
+
+    public ArmorModulesItemHandlerWrapper(ItemStack itemStack, Runnable onChanged) {
+        this.onChanged = onChanged;
         this.itemStack = itemStack;
         this.snapshotJournals = new ArrayList<>(this.size());
         this.updateStacksSize();
@@ -45,6 +48,12 @@ public class ArmorModulesItemHandlerWrapper implements ResourceHandler<ItemResou
 
     public ItemStack itemStack() {
         return itemStack;
+    }
+
+    /** Restores the saved item without reporting a change. */
+    public void load(ItemStack stack) {
+        this.itemStack = stack;
+        this.updateStacksSize();
     }
 
     @Override
@@ -149,6 +158,8 @@ public class ArmorModulesItemHandlerWrapper implements ResourceHandler<ItemResou
     public void set(int index, ItemStack stack, TransactionContext transaction) {
         if (index == 0) {
             this.itemStack = stack.copy();
+            this.updateStacksSize();
+            this.onChanged.run();
             return;
         }
 
@@ -167,6 +178,7 @@ public class ArmorModulesItemHandlerWrapper implements ResourceHandler<ItemResou
             }
         }
         this.itemStack.set(PAComponents.ARMOR_MODULES.get(), new ArmorModulesComponent(modules, this.getArmorModules().modulesAmount()));
+        this.onChanged.run();
     }
 
     public void set(int index, ItemResource resource, int amount) {

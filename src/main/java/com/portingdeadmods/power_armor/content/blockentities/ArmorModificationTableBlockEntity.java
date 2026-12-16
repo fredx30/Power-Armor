@@ -16,6 +16,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
@@ -34,7 +36,21 @@ public class ArmorModificationTableBlockEntity extends SimpleContainerBlockEntit
 
         this.energyHandler = addHandler(Capabilities.Energy.BLOCK, new SimpleEnergyHandler(PowerArmorConfig.armorModificationTableEnergyCapacity, PowerArmorConfig.compressorEnergyTransfer));
         this.exposedEnergyHandler = new LimitingEnergyHandler(energyHandler, PowerArmorConfig.compressorEnergyTransfer, 0);
-        this.itemHandler = new ArmorModulesItemHandlerWrapper(ItemStack.EMPTY);
+        this.itemHandler = new ArmorModulesItemHandlerWrapper(ItemStack.EMPTY, this::setChanged);
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+
+        output.store("item", ItemStack.OPTIONAL_CODEC, this.itemHandler.itemStack());
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+
+        this.itemHandler.load(input.read("item", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));
     }
 
     @Override
@@ -46,6 +62,7 @@ public class ArmorModificationTableBlockEntity extends SimpleContainerBlockEntit
                     int extracted = this.energyHandler.extract(PowerArmorConfig.powerArmorEnergyTransfer, tx);
                     if (energyHandler.insert(extracted, tx) > 0) {
                         tx.commit();
+                        setChanged();
                     }
                 }
             }
