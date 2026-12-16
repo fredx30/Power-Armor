@@ -40,7 +40,7 @@ may surface once these are fixed.
 
 | Errors | Where | Cause | Blocks the jar? |
 |---|---|---|---|
-| 13 | `datagen/` (`EMTagsProvider`, `PARecipeProvider`, `EMBlockLootTableProvider`, `EMDataGatherer`) | Vanilla datagen API changes: `TagAppender` takes one type argument, `RecipeProvider` constructor and `Runner`, loot sub-provider context, `getLookupProvider` | No: generated data is committed in `src/generated/resources`. Fix so data can be regenerated. |
+| 13 | `datagen/` (`EMTagsProvider`, `PARecipeProvider`, `EMBlockLootTableProvider`, `EMDataGatherer`) | Vanilla datagen API changes: `TagAppender` takes one type argument, `RecipeProvider` constructor and `Runner`, loot sub-provider context, `getLookupProvider` | Yes: upstream does not commit the generated data, so `runData` must work. |
 | 5 | `client/PAKeybinds` | `org.lwjgl.glfw` no longer on the compile classpath; `InputConstants.Type` changed | Yes |
 | 1 | `events/ClientEvents:91` | `Player.swingingArm` renamed or removed | Yes |
 | 1 | `PowerArmor:57` | `PDLConfigHelper.registerConfig` / `ModConfig.Type` changed between PDL 1.1.14 and 1.1.18 or in NeoForge | Yes |
