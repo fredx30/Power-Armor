@@ -2,8 +2,8 @@ package com.portingdeadmods.power_armor.datagen.data;
 
 import com.portingdeadmods.power_armor.registries.PABlocks;
 import it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -14,8 +14,8 @@ import java.util.Set;
 public class EMBlockLootTableProvider extends BlockLootSubProvider {
     private final Set<Block> knownBlocks = new ReferenceOpenHashSet<>();
 
-    public EMBlockLootTableProvider(HolderLookup.Provider registries) {
-        super(Set.of(), FeatureFlags.VANILLA_SET, registries);
+    public EMBlockLootTableProvider(LootTableSubProvider.Context context) {
+        super(Set.of(), FeatureFlags.VANILLA_SET, context);
     }
 
     @Override

@@ -14,9 +14,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 
-import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = PowerArmor.MODID)
@@ -25,15 +24,18 @@ public final class EMDataGatherer {
     public static void gatherData(GatherDataEvent.Client event) {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getWorldLookupProvider();
 
         generator.addProvider(true, new PAModelProvider(packOutput));
         generator.addProvider(true, new EMEnUsLangProvider(packOutput));
 
         EMTagsProvider.createTagProviders(generator, packOutput, lookupProvider);
-        generator.addProvider(true, new PARecipeProvider.Runner(packOutput, lookupProvider));
-        generator.addProvider(true, new LootTableProvider(packOutput, Collections.emptySet(), List.of(
-                new LootTableProvider.SubProviderEntry(EMBlockLootTableProvider::new, LootContextParamSets.BLOCK)
-        ), lookupProvider));
+    }
+
+    @SubscribeEvent
+    public static void gatherRegistryEntries(GatherDataRegistryEntriesEvent event) {
+        event.gatherFor(PowerArmor.MODID)
+                .recipe(PARecipeProvider::new)
+                .lootTable(new LootTableProvider.SubProviderEntry(EMBlockLootTableProvider::new, LootContextParamSets.BLOCK));
     }
 }

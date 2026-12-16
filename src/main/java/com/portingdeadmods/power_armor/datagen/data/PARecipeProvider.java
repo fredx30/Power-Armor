@@ -5,11 +5,10 @@ import com.portingdeadmods.power_armor.content.recipes.CompressingRecipe;
 import com.portingdeadmods.power_armor.registries.PABlocks;
 import com.portingdeadmods.power_armor.registries.PAItems;
 import com.portingdeadmods.power_armor.registries.PATags;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -19,11 +18,10 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
-import java.util.concurrent.CompletableFuture;
 
 public class PARecipeProvider extends RecipeProvider {
-    protected PARecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-        super(registries, output);
+    public PARecipeProvider(BootstrapContext<Recipe<?>> recipes, BootstrapContext<Advancement> advancements) {
+        super(recipes, advancements);
     }
 
     @Override
@@ -215,20 +213,6 @@ public class PARecipeProvider extends RecipeProvider {
 
     public static ResourceKey<Recipe<?>> recipeId(String path) {
         return ResourceKey.create(Registries.RECIPE, PowerArmor.id(path));
-    }
-
-    public static class Runner extends RecipeProvider.Runner {
-        public Runner(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> registries) {
-            super(packOutput, registries);
-        }
-
-        protected RecipeProvider createRecipeProvider(HolderLookup.Provider registries, RecipeOutput output) {
-            return new PARecipeProvider(registries, output);
-        }
-
-        public String getName() {
-            return "Power Armor Recipes";
-        }
     }
 
 }

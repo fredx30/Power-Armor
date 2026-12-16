@@ -54,7 +54,7 @@ public final class PowerArmor {
 
         NeoForge.EVENT_BUS.register(new InputHandler());
 
-        PDLConfigHelper.registerConfig(PowerArmorConfig.class, ModConfig.Type.COMMON, modContainer);
+        PDLConfigHelper.registerConfig(PowerArmorConfig.class, ModConfig.Type.LOCAL, modContainer);
 
     }
 

@@ -46,15 +46,15 @@ public class EMTagsProvider {
         }
 
         private void tag(TagKey<Item> itemTagKey, ItemLike... items) {
-            TagAppender<Item, Item> tag = tag(itemTagKey);
+            TagAppender<Item> tag = tag(itemTagKey);
             for (ItemLike item : items) {
-                tag.add(item.asItem());
+                tag.add(item.asItem().builtInRegistryHolder().key());
             }
         }
 
         @SafeVarargs
         private void tag(TagKey<Item> itemTagKey, TagKey<Item>... items) {
-            TagAppender<Item, Item> tag = tag(itemTagKey);
+            TagAppender<Item> tag = tag(itemTagKey);
             for (TagKey<Item> item : items) {
                 tag.addTag(item);
             }
@@ -80,15 +80,15 @@ public class EMTagsProvider {
         }
 
         private void tag(TagKey<Block> itemTagKey, Block... blocks) {
-            TagAppender<Block, Block> tag = tag(itemTagKey);
+            TagAppender<Block> tag = tag(itemTagKey);
             for (Block block : blocks) {
-                tag.add(block);
+                tag.add(block.builtInRegistryHolder().key());
             }
         }
 
         @SafeVarargs
         private void tag(TagKey<Block> itemTagKey, TagKey<Block>... blocks) {
-            TagAppender<Block, Block> tag = tag(itemTagKey);
+            TagAppender<Block> tag = tag(itemTagKey);
             for (TagKey<Block> block : blocks) {
                 tag.addTag(block);
             }
@@ -105,22 +105,22 @@ public class EMTagsProvider {
         }
 
         private void tag(TagKey<Fluid> fluidTagKey, PDLFluid... fluids) {
-            TagAppender<Fluid, Fluid> tag = tag(fluidTagKey);
+            TagAppender<Fluid> tag = tag(fluidTagKey);
             for (PDLFluid fluid : fluids) {
-                tag.add(fluid.getStillFluid());
+                tag.add(fluid.getStillFluid().builtInRegistryHolder().key());
             }
         }
 
         private void tag(TagKey<Fluid> fluidTagKey, Fluid... fluids) {
-            TagAppender<Fluid, Fluid> tag = tag(fluidTagKey);
+            TagAppender<Fluid> tag = tag(fluidTagKey);
             for (Fluid fluid : fluids) {
-                tag.add(fluid);
+                tag.add(fluid.builtInRegistryHolder().key());
             }
         }
 
         @SafeVarargs
         private void tag(TagKey<Fluid> fluidTagKey, TagKey<Fluid>... fluids) {
-            TagAppender<Fluid, Fluid> tag = tag(fluidTagKey);
+            TagAppender<Fluid> tag = tag(fluidTagKey);
             for (TagKey<Fluid> fluid : fluids) {
                 tag.addTag(fluid);
             }

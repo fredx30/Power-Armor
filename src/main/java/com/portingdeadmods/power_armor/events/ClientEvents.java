@@ -1,5 +1,7 @@
 package com.portingdeadmods.power_armor.events;
 
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.InteractionHand;
 import com.portingdeadmods.power_armor.PowerArmor;
 import com.portingdeadmods.power_armor.api.AttackType;
 import com.portingdeadmods.power_armor.client.InputHandler;
@@ -88,7 +90,8 @@ public final class ClientEvents {
 
             if (type.vanilla()) return;
 
-            type.handle(player, player, player.swingingArm);
+            LivingEntity.SwingDescription swing = player.getCurrentSwing();
+            type.handle(player, player, swing != null ? swing.hand() : InteractionHand.MAIN_HAND);
         }
 
     }
