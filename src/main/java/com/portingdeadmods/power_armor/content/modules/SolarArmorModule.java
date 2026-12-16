@@ -92,7 +92,8 @@ public class SolarArmorModule implements ArmorModule {
         if (!level.isDarkOutside() && !level.isClientSide()) {
             for (EquipmentSlot slot : EquipmentSlotGroup.ARMOR) {
                 ItemStack stack = player.getItemBySlot(slot);
-                EnergyHandler energyHandler = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(armorItem));
+                if (stack.isEmpty()) continue;
+                EnergyHandler energyHandler = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
                 if (energyHandler != null) {
                     try (Transaction tx = Transaction.openRoot()) {
                         energyHandler.insert(this.getEnergyProduction(armorItem), tx);
